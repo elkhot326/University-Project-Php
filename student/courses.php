@@ -1,14 +1,16 @@
 <?php
-$require_role = 'student';
+$require_role = 'student'; // Authorization
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/header.php';
 
+// عشان اتواصل مع الداتا بيز models اسمهم
 $courseObj = new Course();
 $deptObj = new Department();
 $enrollment = new Enrollment();
 
 $message = '';
 $error = '';
+
 
 // Handle enrollment POST
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['course_id'])) {
@@ -95,7 +97,7 @@ $departments = $deptObj->getAll();
                                     <span class="badge badge-green">✓ Enrolled</span>
                                 <?php else: ?>
                                     <form method="POST">
-                                        <input type="hidden" name="course_id" value="<?= $c['id'] ?>">
+                                        <input type="hidden" name="course_id" value="/">
                                         <button type="submit" class="btn btn-primary btn-sm">Enroll</button>
                                     </form>
                                 <?php endif; ?>
